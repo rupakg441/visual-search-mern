@@ -39,7 +39,7 @@ function cosineScore(left, right) {
 
 async function searchLocally(queryVector) {
   const products = await Product.find({ imageEmbedding: { $type: 'array' } })
-    .select('productId title price imageUrl imageEmbedding')
+    .select('productId title price imageUrl publicImageUrl productUrl imageEmbedding')
     .lean();
 
   return products
@@ -50,6 +50,8 @@ async function searchLocally(queryVector) {
       name: product.title,
       price: product.price,
       imageUrl: product.imageUrl,
+      publicImageUrl: product.publicImageUrl,
+      productUrl: product.productUrl,
       score: cosineScore(queryVector, product.imageEmbedding)
     }))
     .sort((left, right) => right.score - left.score)
@@ -115,9 +117,12 @@ router.post('/visual-search', upload.single('image'), async (req, res) => {
         },
         {
           $project: {
+            productId: 1,
             name: '$title',
             price: 1,
             imageUrl: 1,
+            publicImageUrl: 1,
+            productUrl: 1,
             score: { $meta: 'vectorSearchScore' }
           }
         }
