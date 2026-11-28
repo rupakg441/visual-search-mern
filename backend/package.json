@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "mongoose": "^9.13.1",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.5"
+  },
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "backfill:embeddings": "node scripts/backfillProductEmbeddings.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
