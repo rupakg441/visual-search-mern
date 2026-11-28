@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+
 export default function VisualSearch({ onResults }) {
   const [selectedImage, setSelectedImage] = useState(null);
   const [searching, setSearching] = useState(false);
@@ -49,7 +51,7 @@ export default function VisualSearch({ onResults }) {
     setSearching(true);
     setErrorMessage('');
     try {
-      const res = await axios.post('http://localhost:5000/api/products/visual-search', formData);
+      const res = await axios.post(`${API_BASE_URL}/products/visual-search`, formData);
       onResults(Array.isArray(res.data) ? res.data : []);
     } catch (error) {
       setErrorMessage(

@@ -4,6 +4,7 @@ import VisualSearch from './components/VisualSearch';
 import './App.css';
 
 const PAGE_SIZE = 12;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
 function ArrowIcon() {
   return (
@@ -36,7 +37,7 @@ function App() {
   useEffect(() => {
     const controller = new AbortController();
 
-    axios.get('http://localhost:5000/api/products', {
+    axios.get(`${API_BASE_URL}/products`, {
       params: { page: catalogPage, limit: PAGE_SIZE },
       signal: controller.signal
     })
