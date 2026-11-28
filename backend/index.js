@@ -33,8 +33,7 @@ const corsOptions = {
 };
 
 const app = express();
-app.use(cors(corsOptions));
-app.options('*', cors(corsOptions)); // pre-flight for all routes
+app.use(cors(corsOptions)); // handles pre-flight OPTIONS automatically
 app.use(express.json());
 
 // ── Database ───────────────────────────────────────────────────────────────
